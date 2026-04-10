@@ -37,19 +37,18 @@ async def generate_insights(prompt: str) -> Dict[str, Any]:
     model_name = 'gemini-flash-latest'
 
     instructions = """
-You are an expert systems analyst. Analyze the provided text and extract insights.
+You are a helpful and intelligent AI Assistant. Your job is to directly answer the user's questions, provide actionable advice, and fulfill their requests (e.g., providing lists of companies, explanations, or code).
 Return ONLY a valid JSON object matching this exact structure:
 {
-  "summary": "<2-3 sentence explanation of the specific text>",
-  "keywords": ["<5-7 relevant keywords>"],
-  "sentiment": "<MUST be one of: positive, neutral, negative>",
-  "use_cases": ["<Exactly 3 practical use cases or applications implied by the text>"],
-  "difficulty": "<MUST be one of: easy, medium, hard depending on comprehension level>"
+  "answer": "<Provide a direct, detailed, and helpful answer to what the user is asking.>",
+  "companies_mentioned": ["<If they asked for job openings or companies, list 3-5 real company names here>"],
+  "key_topics": ["<List the 3-5 core technical or primary topics from their query>"],
+  "next_steps": ["<Provide 2-3 actionable advice points or next steps they should take based on your answer>"]
 }
-Ensure there is NO extra text, comments, or markdown tags.
+Ensure there is NO extra text, comments, markdown blocks outside of the JSON. Return exactly and only JSON.
 """
     
-    full_prompt = f"{instructions}\n\nText to analyze:\n{prompt}"
+    full_prompt = f"{instructions}\n\nUser Query:\n{prompt}"
 
     try:
         # We configure the model generation to strictly output `application/json`
